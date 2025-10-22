@@ -2,6 +2,7 @@ package bacnet
 
 import (
 	"encoding/binary"
+	"fmt"
 )
 
 // Object Access Service Choices
@@ -23,6 +24,11 @@ const (
 	PropVendorIdentifier           = 120
 	PropModelName                  = 70
 	PropObjectList                 = 76
+	PropUnits                      = 117
+	PropStatusFlags                = 111
+	PropReliability                = 103
+	PropFileSize                   = 140
+	PropFileAccessMethod           = 72
 )
 
 // Object Types
@@ -32,7 +38,68 @@ const (
 	ObjectTypeAnalogOutput = 1
 	ObjectTypeBinaryInput  = 3
 	ObjectTypeBinaryOutput = 4
+	ObjectTypeFile         = 10
 )
+
+// GetPropertyName returns the name of a property ID
+func GetPropertyName(propertyID uint32) string {
+	switch propertyID {
+	case PropObjectName:
+		return "Object Name"
+	case PropObjectType:
+		return "Object Type"
+	case PropPresentValue:
+		return "Present Value"
+	case PropDescription:
+		return "Description"
+	case PropDeviceType:
+		return "Device Type"
+	case PropFirmwareRevision:
+		return "Firmware Revision"
+	case PropApplicationSoftwareVersion:
+		return "Application Software Version"
+	case PropVendorName:
+		return "Vendor Name"
+	case PropVendorIdentifier:
+		return "Vendor Identifier"
+	case PropModelName:
+		return "Model Name"
+	case PropObjectList:
+		return "Object List"
+	case PropUnits:
+		return "Units"
+	case PropStatusFlags:
+		return "Status Flags"
+	case PropReliability:
+		return "Reliability"
+	case PropFileSize:
+		return "File Size"
+	case PropFileAccessMethod:
+		return "File Access Method"
+	default:
+		return fmt.Sprintf("Property %d", propertyID)
+	}
+}
+
+// GetObjectTypeName returns the name of an object type
+func GetObjectTypeName(objectType uint16) string {
+	switch objectType {
+	case ObjectTypeDevice:
+		return "Device"
+	case ObjectTypeAnalogInput:
+		return "Analog Input"
+	case ObjectTypeAnalogOutput:
+		return "Analog Output"
+	case ObjectTypeBinaryInput:
+		return "Binary Input"
+	case ObjectTypeBinaryOutput:
+		return "Binary Output"
+	case ObjectTypeFile:
+		return "File"
+	default:
+		return fmt.Sprintf("Object Type %d", objectType)
+	}
+}
 
 // BuildReadPropertyAPDU builds a ReadProperty request APDU
 func BuildReadPropertyAPDU(objectID uint32, objectType uint16, propertyID uint32) []byte {

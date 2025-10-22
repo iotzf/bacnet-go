@@ -20,19 +20,9 @@ type BACnetServer struct {
 	subscriptions map[uint32]*COVSubscription
 	invokeID      uint8
 	mutex         sync.RWMutex
-	running       bool
+	Running       bool
 	stopChan      chan bool
 	logger        *log.Logger
-}
-
-// BACnetObject represents a BACnet object
-type BACnetObject struct {
-	ObjectID     uint32
-	ObjectType   uint16
-	Properties   map[uint32]interface{}
-	COVEnabled   bool
-	COVThreshold float32
-	mutex        sync.RWMutex
 }
 
 // COVSubscription represents a COV subscription
@@ -82,7 +72,7 @@ func (s *BACnetServer) Start() error {
 	// Initialize default objects
 	s.initializeDefaultObjects()
 
-	s.running = true
+	s.Running = true
 	s.logger.Printf("BACnet server started on port %d", s.Port)
 
 	// Start message handler
@@ -103,7 +93,7 @@ func (s *BACnetServer) Stop() error {
 		return fmt.Errorf("server is not running")
 	}
 
-	s.running = false
+	s.Running = false
 	close(s.stopChan)
 
 	if s.conn != nil {

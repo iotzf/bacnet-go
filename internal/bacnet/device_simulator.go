@@ -12,7 +12,7 @@ import (
 type DeviceSimulator struct {
 	server        *BACnetServer
 	deviceManager *DeviceManager
-	running       bool
+	Running       bool
 	stopChan      chan bool
 	mutex         sync.RWMutex
 	logger        *log.Logger
@@ -37,7 +37,7 @@ func (ds *DeviceSimulator) Start() error {
 		return fmt.Errorf("simulator is already running")
 	}
 
-	ds.running = true
+	ds.Running = true
 	ds.logger.Printf("Device simulator started")
 
 	// Start simulation tasks
@@ -58,7 +58,7 @@ func (ds *DeviceSimulator) Stop() error {
 		return fmt.Errorf("simulator is not running")
 	}
 
-	ds.running = false
+	ds.Running = false
 	close(ds.stopChan)
 
 	ds.logger.Printf("Device simulator stopped")

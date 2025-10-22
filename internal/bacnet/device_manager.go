@@ -1,7 +1,6 @@
 package bacnet
 
 import (
-	"encoding/binary"
 	"fmt"
 	"sync"
 )
