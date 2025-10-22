@@ -321,7 +321,7 @@ func (pv *PropertyValidator) ValidateProperty(propertyID uint32, value interface
 	case PropPresentValue:
 		// Present value validation depends on object type
 		// This is a simplified validation
-		switch v := value.(type) {
+		switch /*v :=*/ value.(type) {
 		case float32, float64, int, int32, int64, uint32, uint64, bool:
 			// Valid types
 		default:
