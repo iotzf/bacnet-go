@@ -7,7 +7,7 @@ import (
 // File Access Service Choices
 const (
 	ServiceAtomicReadFile  = 0x06
-	ServiceAtomicWriteFile = 0x07
+	ServiceAtomicWriteFile = 0x08
 )
 
 // File Access Types

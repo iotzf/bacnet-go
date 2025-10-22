@@ -7,7 +7,7 @@ import (
 // Alarm and Event Service Choices
 const (
 	ServiceSubscribeCOV         = 0x05
-	ServiceUnsubscribeCOV       = 0x06
+	ServiceUnsubscribeCOV       = 0x07
 	ServiceAcknowledgeAlarm     = 0x00
 	ServiceGetAlarmSummary      = 0x03
 	ServiceGetEnrollmentSummary = 0x04

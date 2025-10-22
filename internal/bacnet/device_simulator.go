@@ -33,7 +33,7 @@ func (ds *DeviceSimulator) Start() error {
 	ds.mutex.Lock()
 	defer ds.mutex.Unlock()
 
-	if ds.running {
+	if ds.Running {
 		return fmt.Errorf("simulator is already running")
 	}
 
@@ -54,7 +54,7 @@ func (ds *DeviceSimulator) Stop() error {
 	ds.mutex.Lock()
 	defer ds.mutex.Unlock()
 
-	if !ds.running {
+	if !ds.Running {
 		return fmt.Errorf("simulator is not running")
 	}
 

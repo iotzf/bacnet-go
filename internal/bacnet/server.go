@@ -57,7 +57,7 @@ func (s *BACnetServer) Start() error {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 
-	if s.running {
+	if s.Running {
 		return fmt.Errorf("server is already running")
 	}
 
@@ -89,7 +89,7 @@ func (s *BACnetServer) Stop() error {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 
-	if !s.running {
+	if !s.Running {
 		return fmt.Errorf("server is not running")
 	}
 
@@ -203,14 +203,14 @@ func (s *BACnetServer) addBinaryOutput(objectID uint32, name string, value bool)
 func (s *BACnetServer) handleMessages() {
 	buffer := make([]byte, 1024)
 
-	for s.running {
+	for s.Running {
 		s.conn.SetReadDeadline(time.Now().Add(1 * time.Second))
 		n, addr, err := s.conn.ReadFromUDP(buffer)
 		if err != nil {
 			if netErr, ok := err.(net.Error); ok && netErr.Timeout() {
 				continue
 			}
-			if s.running {
+			if s.Running {
 				s.logger.Printf("Read error: %v", err)
 			}
 			continue
